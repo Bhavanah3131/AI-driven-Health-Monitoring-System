@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulse Detection App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    /* inlined minimal CSS from your earlier file so it works out-of-the-box */
+    :root { --primary:#10b981; --danger:#ef4444; --info:#3b82f6; --gray:#e5e7eb; --light:#f9fafb; --dark:#1f2937; --radius:14px; --shadow:0 6px 16px rgba(0,0,0,0.08); }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:var(--light);padding:24px;color:var(--dark)}
+    h1{text-align:center;font-size:clamp(24px,3vw,36px);margin-bottom:24px}
+    .app-container{display:grid;grid-template-columns:220px 1fr 300px;gap:24px;align-items:start}
+    .left-panel,.right-panel{display:flex;flex-direction:column;gap:18px}
+    .center-panel{display:flex;flex-direction:column;align-items:center;gap:18px}
+    .video-frame img{width:100%;max-width:500px;height:auto;border-radius:var(--radius);border:4px solid var(--gray);background:black}
+    .switch-button{padding:14px;font-size:clamp(14px,1.2vw,18px);border-radius:var(--radius);background-color:var(--danger);color:white;border:none;cursor:pointer;transition:all .3s;font-weight:600;width:100%}
+    .switch-button.on{background-color:var(--primary)}
+    .metric-box{padding:18px;background:white;border:1px solid var(--gray);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .metric-title{font-size:clamp(14px,1vw,16px);color:var(--info);margin-bottom:6px;font-weight:600}
+    .metric-value{font-size:clamp(20px,2vw,28px);font-weight:700}
+    .ai-panel{grid-column:1 / -1;background:white;padding:20px;border:1px solid var(--gray);border-radius:var(--radius);margin-top:28px;box-shadow:var(--shadow)}
+    .ai-buttons{display:flex;gap:12px;margin-top:12px}
+    .ai-btn{flex:1;padding:12px;border-radius:var(--radius);border:none;cursor:pointer;font-weight:600;font-size:14px;transition:.3s}
+    .ai-btn.ask{background-color:var(--info);color:white}
+    .ai-btn.clear{background-color:var(--danger);color:white}
+    #suggestion-box{margin-top:12px;min-height:60px;background:var(--light);padding:12px;border-radius:var(--radius);border:1px solid var(--gray);font-size:14px;line-height:1.4;white-space:pre-wrap}
+    #hand-warning{color:var(--danger);font-weight:bold;font-size:18px;text-align:center;margin-top:10px}
+    @media screen and (max-width:1000px){.app-container{grid-template-columns:1fr}.left-panel,.right-panel{flex-direction:row;flex-wrap:wrap;justify-content:center}.switch-button{flex:1 1 140px;margin:6px}.ai-panel{margin-top:20px}}
+  </style>
+</head>
+<body>
+  <h1>🩺 Pulse Detection App</h1>
+
+  <div class="app-container">
+    <div class="left-panel">
+      <button class="switch-button" id="start-btn">▶ Start Detection</button>
+      <button class="switch-button" id="toggle-search-btn">🔍 Toggle Face Lock</button>
+      <button class="switch-button" id="toggle-plot-btn">📈 Toggle Plot</button>
+      <button class="switch-button" id="download-csv-btn">⬇ Download CSV</button>
+    </div>
+
+    <div class="center-panel">
+      <div class="video-frame">
+        <img id="live-img" src="/video_feed" alt="Live Feed" />
+      </div>
+      <div id="hand-warning"></div>
+    </div>
+
+    <div class="right-panel">
+      <div class="metric-box">
+        <div class="metric-title">❤️ Heart Rate</div>
+        <div class="metric-value" id="bpm">-- BPM</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-title">💧 SpO₂</div>
+        <div class="metric-value" id="spo2">-- %</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-title">🙂 Stress Level</div>
+        <div class="metric-value" id="stress">--</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-title">💡 Health Score</div>
+        <div class="metric-value" id="health_score">--</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-panel">
+    <strong style="font-size: clamp(16px, 2vw, 20px)">🤖 AI Suggestions</strong>
+    <div id="suggestion-box">No suggestions yet.</div>
+    <div class="ai-buttons">
+      <button class="ai-btn ask" id="ask-suggestion">Ask Suggestion</button>
+      <button class="ai-btn clear" id="clear-suggestion">Clear Data</button>
+    </div>
+  </div>
+
+  <script src="/static/scripts.js"></script>
+</body>
+</html>
